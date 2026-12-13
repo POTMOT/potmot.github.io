@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сектор фронта — конфиденциальность</title>
+<link rel="canonical" href="https://potmot.github.io/privacy/front-sector/">
+<style>
+  /* Layout: один столбец документа ~68 знаков, шапка-«бортовой журнал», переключатель RU/EN якорями */
+  :root {
+    --bg: #f5f6fa;
+    --surface: #ffffff;
+    --fg: #161a2b;
+    --muted: #5a6078;
+    --line: #dfe2ec;
+    --accent: #2f5bd3;
+    --accent-soft: #e6ecfb;
+    --display: "Unbounded", "Golos Text", system-ui, sans-serif;
+    --body: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0e1a; --surface: #121729; --fg: #e7eaf5; --muted: #9aa1bd;
+      --line: #252c45; --accent: #7fa2ff; --accent-soft: #1a2342; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0e1a; --surface: #121729; --fg: #e7eaf5; --muted: #9aa1bd;
+    --line: #252c45; --accent: #7fa2ff; --accent-soft: #1a2342; color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.6;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 40px 64px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px; }
+
+  header { display: flex; flex-direction: column; gap: 14px; }
+  .studio { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  h1 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 5vw, 38px); line-height: 1.15; margin: 0; text-wrap: balance; }
+  .lead { color: var(--muted); margin: 0; max-width: 62ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: var(--muted); }
+  .meta b { color: var(--fg); font-weight: 500; }
+
+  .lang { display: flex; gap: 8px; }
+  .lang a {
+    font-family: var(--mono); font-size: 13px; text-decoration: none; color: var(--accent);
+    border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; background: var(--surface);
+  }
+  .lang a:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .summary {
+    background: var(--accent-soft); border-radius: 10px; padding: 18px 20px;
+    display: grid; gap: 8px;
+  }
+  .summary h2 { margin: 0; font-size: 15px; font-family: var(--body); font-weight: 600; letter-spacing: 0.02em; }
+  .summary ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+
+  article { display: flex; flex-direction: column; gap: 28px; }
+  section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  h2 { font-family: var(--display); font-weight: 500; font-size: 19px; margin: 0; text-wrap: balance; }
+  h3 { font-size: 16px; font-weight: 600; margin: 4px 0 0; }
+  p { margin: 0; max-width: 68ch; }
+  ul { margin: 0; padding-left: 22px; max-width: 66ch; display: grid; gap: 6px; }
+  a { color: var(--accent); overflow-wrap: anywhere; }
+
+  .divider { border: 0; border-top: 1px solid var(--line); margin: 8px 0; }
+
+  .contact {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  }
+  .contact .label { font-size: 14px; color: var(--muted); }
+  .email { font-family: var(--mono); font-size: 15px; user-select: all; overflow-wrap: anywhere; }
+  .copy {
+    font: 500 13px var(--body); color: var(--accent); background: transparent;
+    border: 1px solid var(--line); border-radius: 6px; padding: 5px 12px; cursor: pointer;
+  }
+  .copy:hover { background: var(--accent-soft); }
+
+  footer { font-size: 13px; color: var(--muted); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .copy { transition: background 0.15s ease; }
+  }
+  .meta { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=114179265', 'ym');
+
+    ym(114179265, 'init', {ssr:true, webvisor:false, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114179265" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<div class="wrap">
+  <header>
+    <div class="studio">POTAPP · Android · RuStore</div>
+    <h1>Политика конфиденциальности игры «Сектор фронта»</h1>
+    <p class="lead">Какие данные остаются на телефоне, как работают реклама и статистика и где изменить свой выбор.</p>
+    <div class="meta">
+      <span>Редакция от <b>13 декабря 2026 г.</b></span>
+      <span>Приложение <b>com.potapp.frontlinesector</b></span>
+    </div>
+    <nav class="lang" aria-label="Язык">
+      <a href="#ru">Русский</a>
+      <a href="#en">English</a>
+    </nav>
+  </header>
+
+  <div class="summary" role="note">
+    <h2>Коротко</h2>
+    <ul>
+      <li>Играть можно без регистрации.</li>
+      <li>Прогресс, экипировка и настройки сохраняются на устройстве.</li>
+      <li>Персональную рекламу и игровую статистику можно отключить в настройках игры.</li>
+      <li>Для игроков младше 13 лет обе функции отключены.</li>
+    </ul>
+  </div>
+
+  <article id="ru" lang="ru">
+    <section>
+      <h2>1. Кто отвечает за данные</h2>
+      <p>Игру «Сектор фронта» для Android разрабатывает POTAPP. Эта политика касается версии игры для RuStore.</p>
+    </section>
+
+    <section>
+      <h2>2. Какие данные мы обрабатываем сами</h2>
+      <p>Игра сохраняет на устройстве никнейм, звание, итоги матчей, экипировку, игровую валюту и настройки. Регистрация не требуется.</p>
+      <p>Игра запоминает выбранную возрастную группу и решение о персональной рекламе и статистике. Она передаёт рекламному модулю настройки согласия и возрастного ограничения.</p>
+    </section>
+
+    <section>
+      <h2>3. Реклама и сторонние сервисы</h2>
+      <p>Для показов между матчами и роликов за награду игра использует <b>Рекламную сеть Яндекса</b> и Yandex Mobile Ads SDK. Просмотр за награду игрок запускает сам.</p>
+      <p>При вашем согласии <b>AppMetrica</b> получает игровые события. Например, мы узнаём, какие карты и режимы вы выбираете, какие матчи завершаете, какие предметы открываете и как часто смотрите рекламу.</p>
+      <p>Эти сервисы могут обрабатывать IP-адрес, идентификаторы, данные об устройстве и сети, сведения о взаимодействии с игрой и рекламой. Для игровой аналитики точная геопозиция не запрашивается.</p>
+      <p>Подробнее об обработке данных можно узнать в <a href="https://yandex.ru/legal/confidential/">политике Яндекса</a> и <a href="https://yandex.ru/legal/mobileads_sdk_agreement/">условиях использования Yandex Mobile Ads SDK</a>.</p>
+    </section>
+
+    <section>
+      <h2>4. Согласие и как от него отказаться</h2>
+      <p>При первом запуске выберите возрастную группу. Кнопка «Принять» разрешает персональную рекламу и игровую статистику для игроков от 13 лет. Кнопка «Отказаться» позволяет продолжить игру без них. Обычная реклама и её технические измерения могут сохраниться.</p>
+      <p>Чтобы изменить решение, откройте <b>Настройки → Конфиденциальность</b>, выберите возрастную группу и нажмите «Принять» или «Отказаться». Открытие этой страницы само по себе не меняет ваш выбор.</p>
+    </section>
+
+    <section>
+      <h2>5. Дети</h2>
+      <p>Если выбрать «Мне меньше 13 лет», игра отключит персональную рекламу и игровую статистику даже при нажатии «Принять».</p>
+    </section>
+
+    <section>
+      <h2>6. Хранение и удаление</h2>
+      <p>Чтобы удалить локальные сохранения, очистите данные приложения в настройках Android. При этом вы потеряете прогресс. Вопросы о хранении и удалении данных сервисов Яндекса можно направить через его политику из раздела 3.</p>
+    </section>
+
+    <section>
+      <h2>7. Ваши права</h2>
+      <p>Вы можете отозвать согласие в настройках, уточнить, какие данные обрабатываются, и запросить их удаление. Контакт разработчика указан ниже.</p>
+    </section>
+
+    <section>
+      <h2>8. Изменения политики</h2>
+      <p>Если порядок обработки данных изменится, мы обновим эту страницу и дату редакции.</p>
+    </section>
+
+    <section>
+      <h2>9. Контакты</h2>
+      <p>С вопросами о данных и этой политике напишите разработчику.</p>
+      <div class="contact">
+        <span class="label">Почта</span>
+        <span class="email" id="email-ru">potmot2407@yandex.ru</span>
+        <button class="copy" type="button" data-target="email-ru" id="copy-ru">Скопировать</button>
+      </div>
+    </section>
+  </article>
+
+  <hr class="divider">
+
+  <article id="en" lang="en">
+    <section>
+      <h2>Privacy Policy — Сектор фронта</h2>
+      <p>Updated December 13, 2026. Android app <b>com.potapp.frontlinesector</b>.</p>
+      <ul>
+        <li>No registration is required.</li>
+        <li>Your progress, equipment and settings are saved on your device.</li>
+        <li>You can opt out of personalized ads and game analytics in the game settings.</li>
+        <li>Both features are disabled for players under 13.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>1. Who is responsible for the data</h2>
+      <p>POTAPP develops «Сектор фронта» for Android. This policy covers the RuStore version of the game.</p>
+    </section>
+
+    <section>
+      <h2>2. Data we process ourselves</h2>
+      <p>Your nickname, rank, match results, equipment, in-game currency and settings are saved on your device. No registration is required.</p>
+      <p>The game stores your age group and privacy choices locally. It passes your consent and age restriction settings to the ad SDK.</p>
+    </section>
+
+    <section>
+      <h2>3. Advertising and third-party services</h2>
+      <p>The game uses the <b>Yandex Advertising Network</b> and Yandex Mobile Ads SDK for ads between matches and optional rewarded videos.</p>
+      <p>With your consent, <b>AppMetrica</b> receives game events such as map and mode selections, match completions, item unlocks and ad interactions.</p>
+      <p>These services may process your IP address, identifiers, device and network information and interactions with the game and ads. Game analytics does not request precise location.</p>
+      <p>See the <a href="https://yandex.ru/legal/confidential/">Yandex privacy policy</a> and <a href="https://yandex.ru/legal/mobileads_sdk_agreement/">Yandex Mobile Ads SDK terms</a>.</p>
+    </section>
+
+    <section>
+      <h2>4. Consent and how to opt out</h2>
+      <p>At first launch, select your age group. For players aged 13 and over, accepting enables personalized ads and game analytics. Declining lets you keep playing without either feature. Non-personalized ads and technical ad measurements may continue.</p>
+      <p>To change your choice, open <b>Settings → Privacy</b> (Настройки → Конфиденциальность), select an age group and tap Accept (Принять) or Decline (Отказаться). Opening this page does not change your choice.</p>
+    </section>
+
+    <section>
+      <h2>5. Children</h2>
+      <p>Selecting the under-13 age group disables personalized ads and game analytics even if you tap Accept.</p>
+    </section>
+
+    <section>
+      <h2>6. Storage and deletion</h2>
+      <p>Clearing app data in Android settings deletes local saves, including your progress. For questions about data held by Yandex, see its policy in section 3.</p>
+    </section>
+
+    <section>
+      <h2>7. Your rights</h2>
+      <p>You can withdraw consent in settings, ask what data is processed and request deletion. The developer’s contact details are below.</p>
+    </section>
+
+    <section>
+      <h2>8. Changes to this policy</h2>
+      <p>If data processing changes, we will update this page and the revision date.</p>
+    </section>
+
+    <section>
+      <h2>9. Contact</h2>
+      <p>Please email the developer with any privacy questions.</p>
+      <div class="contact">
+        <span class="label">Email</span>
+        <span class="email" id="email-en">potmot2407@yandex.ru</span>
+        <button class="copy" type="button" data-target="email-en" id="copy-en">Copy</button>
+      </div>
+    </section>
+  </article>
+
+  <footer>© 2026 POTAPP · <a href="../../games/front-sector/">Сектор фронта</a></footer>
+</div>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.dataset.target);
+      var text = el.textContent.trim();
+      var done = btn.lang === 'en' || btn.id === 'copy-en' ? 'Copied' : 'Скопировано';
+      var reset = btn.textContent;
+      function selectText() {
+        try {
+          var r = document.createRange(); r.selectNodeContents(el);
+          var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        } catch (e) {}
+      }
+      try {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = done;
+          setTimeout(function () { btn.textContent = reset; }, 1600);
+        }, selectText);
+      } catch (e) { selectText(); }
+    });
+  });
+</script>
+
+</body>
+</html>
